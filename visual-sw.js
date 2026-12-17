@@ -2,7 +2,7 @@
    Change the cache id when any of those three files changes. */
 'use strict';
 const PREFIX = 'omar-ps4-visual-';
-const CACHE = PREFIX + '20261217-1';
+const CACHE = PREFIX + '20261217-2';
 const VIEW = '/assets/offline-view.html';
 const ART = '/assets/omar-interface.png';
 const CSS = '/assets/style.css';
