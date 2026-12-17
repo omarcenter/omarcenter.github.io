@@ -5,10 +5,11 @@
   "UPDATE-2026-11-08.md": "3fd138eb341b83dd94cafc2a803bfb8d7027eef8ec8d5db8c270113357679897",
   "UPDATE-2026-11-16.md": "0af91a08362b4cdd120a708f0d230f0657141febd8bcc8d9e9eaa180b42fb267",
   "assets/app.js": "88355b5740aaee83910c517754db7bb11bc7e0946185c22aa320f7ac95b74e1f",
-  "assets/offline.js": "b4e7d6d01bd972544734f02c14581863c0054685c37f8821abe64fe9330d4dd4",
+  "assets/offline-view.html": "6b89e2b3a2d03acb4a5a056a2b6049c3195ac10ad6a99c2d059023a19bb00fc1",
+  "assets/offline.js": "80eedc9ae6b7f57be5f47f5ab1aab9a2252e02b70bd96acf448724846d6d718f",
   "assets/omar-interface.png": "952795571172d7ccc98574ef6eb3b91962f4b36a11348a95aa820fd16de6864e",
-  "assets/style.css": "7b0f7acb854a54c1765f7923cec985874150df96290012678f9db8f46756d6a3",
-  "credits.html": "b00180d21e533f848a0ab631e7ebc6b68433a00e774f3607cdc2b6679335d1a6",
+  "assets/style.css": "3b5576d0b1694ea8450930225ae3e9c0a47958df08c339f1b58cedad99d694b4",
+  "credits.html": "71fe3a05fa35a0c6f6a542ad2c28d5ad0b80fe8dc7e9661c826b5a1cb868fdc9",
   "host/900.manifest": "13c10f3001789593103fe2a23c5b37da0b2fec50a66d62f97601a764dc30ce12",
   "host/900/alert.js": "2ab0603afd508f1df66df097ef422b439223cf8069c05264458e026e8e963ff1",
   "host/900/config.js": "f31906b947300e11642f571e779a00468a2bd9993083dcd232bd4e6b6a8c0f83",
@@ -137,7 +138,8 @@
   "host/slopkit/patches/1352.bin": "adfb9771904f71cd1f5a82cbded8ac46c7ffeb3df974579535cf711904ac347e",
   "host/slopkit/ps4_offsets.js": "5f00b9482b1b41038e8e882ca3cec010f1eec8777a1b05a88ba8849033931e37",
   "host/slopkit/rpc_worker.js": "483925eafec03037596a71b95f046ba0ed1ab9018300ffd5ff718e2ce8c181dd",
-  "index.html": "55394d51dd748472f0598d427db2cd2ced4ca6cfe2752a3334e9f240effa1441",
-  "offline.appcache": "9017d50f87ed4274e2348a749040e43554f14e4f30a5f960bdbde65445ed13b7",
-  "tests/ps4-routing-cache.cjs": "e26718f5fced6772ad4db1d7da3daaed9e9db92839cc2c9ad7558708bbd5a164"
+  "index.html": "156afe2cfb9459c893676b3008e8bb8646642f96c321232f4e3a83c4e57e99a6",
+  "offline.appcache": "6a132cdc0d9dcdde45243cc35773613821ab8e52cde7caae20628bdef48d5a50",
+  "tests/ps4-routing-cache.cjs": "e26718f5fced6772ad4db1d7da3daaed9e9db92839cc2c9ad7558708bbd5a164",
+  "visual-sw.js": "4c1dd8bb5645f16b0720ece295ee6f9f72f170d4c0ea42c5e0eb023f584764c7"
 }

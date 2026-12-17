@@ -9,21 +9,12 @@ button:focus,a:focus,select:focus{outline:3px solid #ffe49a;outline-offset:5px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0)}
 .shell{max-width:1500px;margin:0 auto;padding:0 30px}
 .brand-artwork{margin:0 -30px;border-bottom:1px solid #80611e;background:#05080b}
-.brand-artwork img{display:block;width:100%;max-width:112vh;height:auto;margin:0 auto}
+.art-frame{position:relative;max-width:112vh;margin:0 auto}
+.art-frame:before{content:"";display:block;padding-top:56.2799043%}
+.art-frame img{display:block;position:absolute;top:0;left:0;width:100%;height:100%}
 .workspace{display:flex;align-items:center;padding:24px 0;border-bottom:1px solid #42351d}
-.device-column{width:26%;padding-left:24px}
-.route-column{width:40%;padding:0 24px;border-right:1px solid #39301f;border-left:1px solid #39301f}
-.action-column{width:34%;padding-right:24px}
-.device{padding:0}
-.range-note{font-size:14px;line-height:1.8;color:#c7ae75;margin:0 0 10px}.range-note b{display:inline-block;color:#f3d588;white-space:nowrap}
-.device-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#d8ceb9;flex-wrap:wrap}
-.badge{background:#2b2418;color:#e8cc86;font-size:12px;line-height:1.6;padding:3px 8px;border-radius:4px;margin:3px 0 3px 8px}
-.badge.detected{background:#18362e;color:#b5e7d6}
-.badge.unsupported{background:#432b20;color:#ffcfaa}
-.version{display:flex;align-items:baseline;flex-wrap:wrap;margin-top:3px}
-#firmware{font:700 42px Arial,sans-serif;color:#f5d275;letter-spacing:1px}
-.version-label{margin-right:12px;font-size:14px;color:#b9b09e;line-height:1.7}
-.device p{font-size:14px;color:#b9b09e;line-height:1.8;margin:7px 0 0}
+.route-column{width:55%;padding-left:28px;border-left:1px solid #39301f}
+.action-column{width:45%;padding-right:28px}
 .preview-selector{display:flex;justify-content:space-between;align-items:center;color:#c6baa1;font-size:14px;margin:0 0 12px}
 .preview-selector label{padding-left:12px}
 select{color:#f9e6b1;background:#211d15;border:1px solid #6c562a;border-radius:6px;padding:7px 12px;min-width:106px;min-height:42px}
@@ -37,31 +28,13 @@ select{color:#f9e6b1;background:#211d15;border:1px solid #6c562a;border-radius:6
 .play-icon{font:18px Arial,sans-serif;margin-left:12px}
 .launch-caption{margin:10px 0 0;font-size:13px;line-height:1.8;color:#b2a58c;text-align:center}
 .action-message{color:#ffe199;line-height:1.8;font-size:14px;margin:8px 0 0;min-height:0}
-.guide{display:flex;border-bottom:1px solid #352c1e;padding:17px 0}
-.guide-item{width:33.333%;display:flex;align-items:center;padding:0 24px;border-left:1px solid #352c1e}
-.guide-item:first-child{padding-right:0}.guide-item:last-child{border-left:0}
-.step-number{color:#a4833e;font:22px Arial,sans-serif;margin-left:16px}
-.guide h2{font-size:14px;line-height:1.6;margin:0 0 2px;font-weight:normal;color:#dbd0b9}
-.guide p{font-size:13px;color:#aa9e87;line-height:1.8;margin:0}
-.notes{padding:15px 0;color:#ab9e88;font-size:13px;line-height:1.9}
-.notes>p{margin:0 0 5px}.notes strong{color:#d6c8ac;font-weight:normal}
-.text-button{padding:6px 0;border:0;color:#ecc66b;background:none;cursor:pointer;font-size:14px}
-.text-button span{display:inline-block;margin-right:12px}
-.help{background:#18150f;border:1px solid #544225;border-radius:8px;padding:18px 22px;margin-top:12px;font-size:15px;line-height:2;color:#cabea6}
-.help p{margin:0 0 12px}.help ul{padding-right:20px;margin:0 0 13px}.help li{margin-bottom:8px}.help strong{font-weight:bold;color:#f1e3c6}
-.source-links{display:flex;flex-wrap:wrap}.source-links a{display:inline-block;margin-left:24px;margin-bottom:5px;text-decoration:underline}
-.checked{font-size:12px;color:#ab9e88;margin-top:8px!important}
 footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #352c1e;color:#b19e76;padding:17px 0 22px;font-size:13px;line-height:1.8}
 .footer-divider{margin:0 9px;color:#856b38}.contact-links{display:flex;direction:ltr}.contact-links a{display:inline-block;font-family:Arial,sans-serif;font-size:15px;margin-left:24px}.contact-links a:first-child{margin-left:0}
 .notice{color:#f3ce83;font-size:16px;line-height:1.8}
-@media(min-width:1700px){.shell{max-width:1640px}.workspace{padding:27px 0}.device-column{width:24%}.route-column{width:42%}.launch-info p,.device p{font-size:16px}.primary-action{font-size:22px}#firmware{font-size:48px}}
-@media(max-width:1100px){.shell{padding:0 22px}.brand-artwork{margin:0 -22px}.workspace{padding:20px 0}.device-column{width:26%;padding-left:15px}.route-column{width:38%;padding:0 16px}.action-column{width:36%;padding-right:16px}.primary-action{font-size:16px;min-height:62px}.launch-heading strong{font-size:18px}.device-row{font-size:13px}.version-label{font-size:13px;margin-right:7px}#firmware{font-size:35px}.preview-selector{font-size:13px}.preview-selector label{padding-left:7px}select{min-width:85px;padding:7px}.guide-item{padding:0 16px}}
-@media(max-width:760px){.shell{padding:0 18px}.brand-artwork{margin:0 -18px}.brand-artwork img{max-width:none}.workspace{display:flex;flex-wrap:wrap;padding:22px 0}.device-column{width:100%;padding:0 0 16px;border-bottom:1px solid #39301f}.device-row{font-size:14px}.version{margin-top:2px}#firmware{font-size:40px}.version-label{font-size:14px;margin-right:12px}.device p{font-size:14px}.route-column{width:100%;border:0;padding:18px 0}.launch-heading strong{font-size:20px}.preview-selector{font-size:14px}.action-column{width:100%;padding:0}.primary-action{font-size:19px}.guide{padding:15px 0}.guide-item{padding:0 9px;display:block}.step-number{display:block;font-size:19px;margin:0 0 5px}.guide h2{font-size:14px}.guide p{font-size:12px}.help{padding:15px}.notes{font-size:13px}.contact-links a{font-size:14px;margin-left:16px}footer{font-size:12px;flex-wrap:wrap}footer>span{margin-left:16px;margin-bottom:5px}}
-
-/* Two-column layout after removal of the device card. */
-.workspace .route-column{width:55%;padding:0 0 0 28px;border-right:0}
-.workspace .action-column{width:45%;padding-right:28px}
-@media(max-width:760px){.workspace .route-column{width:100%;padding:0 0 20px;border:0}.workspace .action-column{width:100%;padding:0}}
+@media(min-width:1700px){.shell{max-width:1640px}.workspace{padding:27px 0}.launch-info p{font-size:16px}.primary-action{font-size:22px}}
+@media(max-width:1100px){.shell{padding:0 22px}.brand-artwork{margin:0 -22px}.workspace{padding:20px 0}.primary-action{font-size:16px;min-height:62px}.launch-heading strong{font-size:18px}.preview-selector{font-size:13px}.preview-selector label{padding-left:7px}select{min-width:85px;padding:7px}}
+.release-note{display:inline-block}
+@media(max-width:760px){.shell{padding:0 18px}.brand-artwork{margin:0 -18px}.art-frame{max-width:none}.workspace{display:flex;flex-wrap:wrap;padding:22px 0}.route-column{width:100%;border:0;padding:0 0 20px}.launch-heading strong{font-size:20px}.preview-selector{font-size:14px}.action-column{width:100%;padding:0}.primary-action{font-size:19px}.contact-links a{font-size:14px;margin-left:16px}footer{font-size:12px;flex-wrap:wrap}footer>span{margin-left:16px;margin-bottom:5px}}
 
 .run-panel{margin:0 0 20px;border:1px solid #6c562a;border-radius:8px;overflow:hidden;background:#090909}
 .run-heading{margin:0;padding:12px 18px;color:#f5d275;border-bottom:1px solid #42351d;font-size:16px}
