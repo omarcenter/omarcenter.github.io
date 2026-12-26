@@ -36,7 +36,7 @@ svg{display:block;flex-shrink:0;overflow:visible}
 .warm{background:radial-gradient(ellipse,#be1231 0%,rgba(102,2,35,.7) 30%,rgba(18,3,13,0) 71%);right:-30%;top:5%;animation:rouge 14s ease-in-out infinite alternate}
 @keyframes azure{to{transform:translate3d(14%,36%,0) scale(.92);opacity:.32}}
 @keyframes rouge{to{transform:translate3d(-11%,-34%,0) scale(1.05);opacity:.30}}
-.is-still .lume{animation-play-state:paused!important}
+.lume{animation:none!important}
 .motion,.close{display:flex;align-items:center;justify-content:center;color:#e1e6f2;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:inset 0 1px 1px rgba(255,255,255,.17),0 5px 16px #0003;border:1px solid rgba(240,245,255,.21);width:44px;height:44px;border-radius:50%;transition:background .18s,box-shadow .18s}
 .motion{position:absolute;top:24px;right:28px;z-index:3;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .motion .play-g,.is-still .motion .pause-g{display:none}
@@ -727,7 +727,7 @@ li bdi{text-align:right;font-family:DM,Arial,sans-serif;color:#d7dfee;display:bl
         <button type="button" data-to="5" aria-controls="screen5">PS5</button>
       </div>
       <button type="button" id="back-home" dir="rtl" lang="ar" aria-controls="home"><svg class="oc-icon ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.7 12 3l9 7.7v8.6a1.5 1.5 0 0 1-1.5 1.5H15v-7.4H9v7.4H4.5A1.5 1.5 0 0 1 3 19.3Z"/></svg><span>الرئيسية</span></button>
-      <span id="motion-slot"></span>
+      <span id="motion-slot" hidden></span>
     </nav>
   </header>
 
@@ -1225,10 +1225,7 @@ li bdi{text-align:right;font-family:DM,Arial,sans-serif;color:#d7dfee;display:bl
   // The highlights move along the curves independently. Render only while visible.
   var canvas=document.getElementById('tide');
   var g=canvas.getContext('2d');
-  var W=0,H=0,t=0,lastFrame=0,frame=null;
-  var pref=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
-  var paused=!!(pref&&pref.matches);
-  try{if(localStorage.getItem('oc.motion')==='still')paused=true}catch(ignore){}
+  var W=0,H=0,t=0;
   var dust=[],seed=47;
   function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
   for(var n=0;n<66;n++)dust.push({x:rnd(),y:rnd(),size:.36+rnd()*1.24,speed:.011+rnd()*.025,phase:rnd()*6.283});
@@ -1298,35 +1295,8 @@ li bdi{text-align:right;font-family:DM,Arial,sans-serif;color:#d7dfee;display:bl
     g.setTransform(scale,0,0,scale,0,0);
     paint();
   }
-  function loop(ms){
-    frame=null;
-    if(paused||document.hidden||!g)return;
-    if(!lastFrame)lastFrame=ms;
-    if(ms-lastFrame>=1000/30-1){
-      t+=Math.min(.075,(ms-lastFrame)*.001);
-      lastFrame=ms;paint();
-    }
-    frame=requestAnimationFrame(loop);
-  }
-  function applyMotion(){
-    root.classList.toggle('is-still',paused);
-    var name=paused?'تشغيل حركة الخلفية':'إيقاف حركة الخلفية';
-    motion.title=name;motion.setAttribute('aria-label',name);
-    if(frame!==null)cancelAnimationFrame(frame);
-    lastFrame=0;frame=null;
-    if(!paused&&!document.hidden&&g)frame=requestAnimationFrame(loop);
-  }
-  motion.hidden=false;
-  motion.addEventListener('click',function(){
-    paused=!paused;
-    try{localStorage.setItem('oc.motion',paused?'still':'flow')}catch(ignore){}
-    applyMotion();
-  });
   window.addEventListener('resize',sizeCanvas);
-  document.addEventListener('visibilitychange',applyMotion);
-  if(pref&&pref.addEventListener)pref.addEventListener('change',function(ev){if(ev.matches){paused=true;applyMotion()}});
   sizeCanvas();
-  applyMotion();
 })();
 
 </script>
