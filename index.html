@@ -679,6 +679,11 @@ li bdi{text-align:right;font-family:DM,Arial,sans-serif;color:#d7dfee;display:bl
 .portal .display-item.action:focus{outline:3px solid white;outline-offset:4px}
 .portal .display-item.action:focus-visible{outline:2px solid var(--pale);outline-offset:3px}
 
+/* Keep console rendering static while preserving focus and hover colors. */
+.console-lite .glass,.console-lite .portal,.console-lite .switch,.console-lite .console-nav button,.console-lite #guide{-webkit-backdrop-filter:none;backdrop-filter:none}
+.console-lite *,.console-lite *:before,.console-lite *:after{transition:none!important;animation:none!important}
+.console-lite .device:hover,.console-lite .device:hover .player-art{transform:none}
+.console-lite .glint:before{display:none}
 </style>
 </head>
 <body>
@@ -905,6 +910,8 @@ li bdi{text-align:right;font-family:DM,Arial,sans-serif;color:#d7dfee;display:bl
 (function(){
   'use strict';
   var root=document.documentElement;
+  var consoleLite=/PlayStation/i.test(navigator.userAgent);
+  if(consoleLite)root.classList.add('console-lite');
   var body=document.body;
   function byId(id){return document.getElementById(id)}
   function bindAll(set,fn){Array.prototype.forEach.call(set,fn)}
@@ -1047,6 +1054,7 @@ li bdi{text-align:right;font-family:DM,Arial,sans-serif;color:#d7dfee;display:bl
   window.addEventListener('popstate',function(){showView(false)});
   bindAll(cards,function(card){
     card.addEventListener('click',function(){goTo(card.getAttribute('data-model'))});
+    if(consoleLite)return;
     card.addEventListener('mousemove',function(ev){
       var bounds=card.getBoundingClientRect();
       card.style.setProperty('--mx',(100*(ev.clientX-bounds.left)/bounds.width)+'%');
@@ -1267,7 +1275,7 @@ li bdi{text-align:right;font-family:DM,Arial,sans-serif;color:#d7dfee;display:bl
   function sizeCanvas(){
     W=window.innerWidth;H=window.innerHeight;
     if(!g||!W||!H)return;
-    var scale=Math.min(1.65,window.devicePixelRatio||1,Math.sqrt(1900000/(W*H)));
+    var scale=Math.min(consoleLite?1:1.65,window.devicePixelRatio||1,Math.sqrt((consoleLite?1000000:1900000)/(W*H)));
     canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
     g.setTransform(scale,0,0,scale,0,0);
     paint();
