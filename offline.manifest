@@ -1,0 +1,10 @@
+CACHE MANIFEST
+# Omar Center PS4 v2 offline shell kar-29b3492d6944
+
+CACHE:
+./
+index.html
+favicon.png
+
+NETWORK:
+*

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" manifest="hosts/1405/Cache.manifest">
+<head><meta charset="utf-8"><title>Offline cache preparation — 1405</title></head>
+<body>
+<!-- Cache-only helper. It never loads the exploit page or starts an exploit; the Omar Center button is the only activation path. -->
+<script>
+(function () {
+  var sent = false, app = window.applicationCache;
+  function report(ok) { if (sent) return; sent = true; try { parent.postMessage({ type: 'oc-cache-prime', engine: '1405', ok: !!ok }, '*'); } catch (e) {} }
+  if (!app) { report(false); return; }
+  app.addEventListener('cached', function () { report(true); });
+  app.addEventListener('noupdate', function () { report(true); });
+  app.addEventListener('updateready', function () { try { app.swapCache(); } catch (e) {} report(true); });
+  app.addEventListener('error', function () { report(false); });
+  setTimeout(function () { report(app.status === app.IDLE || app.status === app.UPDATEREADY); }, 14000);
+})();
+</script>
+</body>
+</html>
