@@ -1,7 +1,7 @@
-﻿/* Omar Center PS4 v2 — offline application-shell and embedded KAR0218 engine cache.
-   Generated at build time; the version changes whenever index.html or the bundled KAR0218 engines changes. */
+/* Omar Center PS4 v2 — offline application-shell and embedded engine cache.
+   Generated at build time; the version changes whenever index.html or a bundled engine changes. */
 'use strict';
-var VERSION = 'kar-29b3492d6944';
+var VERSION = 'kar-8bd2d4bb5289';
 var CACHE_NAME = 'omar-center-ps4-' + VERSION;
 var INDEX_URL = new URL('index.html', self.registration.scope).href;
 var SCOPE_URL = new URL('./', self.registration.scope);

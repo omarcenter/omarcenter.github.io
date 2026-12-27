@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve the Omar Center / KAR0218 host on the local network.
+"""Serve the Omar Center PS4 host on the local network.
 
 Usage:
     python serve.py                 # http://<PC-IP>:8080/
@@ -69,7 +69,7 @@ def main() -> None:
     except OSError as error:
         raise SystemExit(f"Could not start server on port {args.port}: {error}")
     print("=" * 58)
-    print("  Omar Center / KAR0218 host is running")
+    print("  Omar Center PS4 host is running")
     print(f"  This PC : http://127.0.0.1:{args.port}/")
     print(f"  Console : http://{lan_ip()}:{args.port}/")
     print("  Keep this window open. Press Ctrl+C to stop.")
